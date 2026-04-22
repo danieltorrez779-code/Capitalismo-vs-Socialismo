@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Introducción: Capitalismo vs Socialismo - Crecimiento económico, tecnología, IA y educación">
+    <meta name="author" content="Christian Daniel Laime Torrez">
+    <title>Introducción | Capitalismo vs Socialismo - UTB 2026</title>
+    <link href="bootstrap/style.css" rel="stylesheet">
+    <link href="bootstrap/icons.css" rel="stylesheet">
+    <link href="static/style.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6d28d9;
+            --primary-dark: #5b21b6;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+        
+        * { font-family: 'Inter', sans-serif; }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2d1b4e 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Patrón de fondo decorativo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a78bfa' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Navbar moderno */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c084fc, #f472b6, #fb923c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            padding: 0.5rem 1rem;
+            border-right: 2px solid rgba(139, 92, 246, 0.5);
+            margin-right: 1rem;
+        }
+        
+        .navbar-nav { gap: 0.3rem; }
+        
+        .navbar .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-radius: 50px;
+            padding: 8px 18px;
+            margin: 0 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .navbar .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .navbar .nav-link:hover::before { left: 100%; }
+        .navbar .nav-link:hover {
+            background: rgba(139, 92, 246, 0.3);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        .navbar .nav-link.active {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #c084fc, #f472b6, #fb923c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Accordion moderno */
+        .accordion-item {
+            background: rgba(30, 27, 75, 0.6);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 16px !important;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        
+        .accordion-button {
+            background: rgba(30, 27, 75, 0.8);
+            color: white;
+            font-weight: 600;
+            padding: 1.2rem 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background: linear-gradient(135deg, rgba(102,126,234,0.3), rgba(118,75,162,0.3));
+            color: #c084fc;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+        
+        .accordion-button::after {
+            filter: brightness(0) invert(1);
+        }
+        
+        .accordion-body {
+            background: rgba(15, 23, 42, 0.5);
+            color: rgba(255,255,255,0.85);
+            padding: 1.5rem;
+        }
+        
+        /* Alertas dentro del accordion */
+        .alert-custom {
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            border-radius: 12px;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .badge-primary-custom {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+        }
+        
+        /* Botón */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102,126,234,0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: rgba(255,255,255,0.85);
+            border-top: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        footer a {
+            color: #c084fc;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        footer a:hover { color: #f472b6; text-decoration: underline; }
+        
+        /* Animaciones */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .navbar-brand { font-size: 1.4rem; border-right: none; }
+            .accordion-button { padding: 0.8rem 1rem; font-size: 0.9rem; }
+            .accordion-body { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            <i class="bi bi-graph-up-arrow me-2"></i>Cap vs Soc
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto gap-2">
+                <li class="nav-item"><a class="nav-link" href="index.html">🏠 Inicio</a></li>
+                <li class="nav-item"><a class="nav-link active" href="introduccion.html">📖 Introducción</a></li>
+                <li class="nav-item"><a class="nav-link" href="fundamentos.html">🏛️ Fundamentos</a></li>
+                <li class="nav-item"><a class="nav-link" href="analisis.html">📊 Análisis</a></li>
+                <li class="nav-item"><a class="nav-link" href="tecnologia-ia.html">🤖 Tecnología & IA</a></li>
+                <li class="nav-item"><a class="nav-link" href="estadisticas.html">📈 Estadísticas</a></li>
+                <li class="nav-item"><a class="nav-link" href="conclusiones.html">✅ Conclusiones</a></li>
+                <li class="nav-item"><a class="nav-link" href="calculadora-pib.html">🧮 Calculadora PIB</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5" style="margin-top: 80px;">
+    <h2 class="text-center gradient-text fw-bold mb-4 display-5">📖 Introducción al debate</h2>
+    <p class="text-center text-white-50 mb-5 lead">
+        Un análisis objetivo para entender cómo los sistemas económicos influyen en el desarrollo, la tecnología y la educación
+    </p>
+    
+    <div class="accordion fade-up" id="introAccordion">
+        
+        <!-- PREGUNTA DE INVESTIGACIÓN -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#pregunta">
+                    🔍 ¿Qué queremos investigar?
+                </button>
+            </h2>
+            <div id="pregunta" class="accordion-collapse collapse show" data-bs-parent="#introAccordion">
+                <div class="accordion-body">
+                    <p class="mb-3 fw-semibold text-primary">Pregunta principal:</p>
+                    <div class="alert-custom p-3 mb-3 border-start border-3 border-primary">
+                        <p class="mb-1">¿Los países que usan más el mercado libre (capitalismo) crecen más y adoptan mejor la tecnología que los países con más control estatal (socialismo)? ¿Y dónde queda Bolivia en esta comparación?</p>
+                    </div>
+                    
+                    <p class="mb-2 fw-semibold text-white">📌 Lo que queremos saber específicamente:</p>
+                    <ul class="mb-3 text-white-50">
+                        <li>¿La competencia entre empresas ayuda a crear más inventos y patentes?</li>
+                        <li>¿La inteligencia artificial beneficia más a unos sistemas que a otros?</li>
+                        <li>¿La educación de las personas influye en qué tan bien le va a un país?</li>
+                        <li><strong class="text-info">¿Cómo nos va a Bolivia?</strong> Con nuestro modelo de economía plural que mezcla mercado y Estado.</li>
+                    </ul>
+                    <small class="text-white-50 d-block mt-2"><i class="bi bi-database me-1"></i> Fuentes: OECD, Banco Mundial, CEPAL (datos oficiales)</small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- HIPÓTESIS -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hipotesis">
+                    🧪 ¿Qué creemos que vamos a encontrar?
+                </button>
+            </h2>
+            <div id="hipotesis" class="accordion-collapse collapse" data-bs-parent="#introAccordion">
+                <div class="accordion-body">
+                    
+                    <div class="mb-4">
+                        <p class="fw-bold text-primary mb-2">🎯 Hipótesis principal</p>
+                        <div class="alert-custom p-3">
+                            <p class="mb-0">Creemos que los países con más libertad de mercado tienden a tener ingresos más altos por persona y crean más tecnología nueva. ¿Por qué? Porque la competencia motiva a las empresas a innovar para ganar clientes. Esto lo respaldan estudios del Banco Mundial y la OCDE.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="fw-bold text-success mb-2">🔄 Hipótesis alternativa 1 (modelos mixtos)</p>
+                        <div class="alert-custom p-3 border-start border-3 border-success">
+                            <p class="mb-0">Tal vez lo mejor no sea elegir uno u otro, sino combinarlos. Países como China (desde 1978) o los nórdicos (Suecia, Dinamarca) usan el mercado para ser eficientes, pero el Estado para cuidar que todos tengan acceso a salud, educación y oportunidades. Esos países también crecen mucho.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-0">
+                        <p class="fw-bold text-info mb-2">⚖️ Hipótesis alternativa 2 (instituciones)</p>
+                        <div class="alert-custom p-3 border-start border-3 border-info">
+                            <p class="mb-0">O quizás lo que realmente importa no es si un país es "capitalista" o "socialista", sino si tiene buenas reglas del juego: justicia independiente, poca corrupción, educación de calidad y funcionarios capaces. Si esas condiciones existen, el país puede crecer sin importar la etiqueta.</p>
+                        </div>
+                    </div>
+                    
+                    <small class="text-white-50 d-block mt-3"><i class="bi bi-info-circle me-1"></i> Vamos a probar estas ideas con datos reales de 1950 a 2024.</small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- METODOLOGÍA -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#metodologia">
+                    📐 ¿Cómo vamos a hacer este estudio?
+                </button>
+            </h2>
+            <div id="metodologia" class="accordion-collapse collapse" data-bs-parent="#introAccordion">
+                <div class="accordion-body">
+                    
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="alert-custom p-3 h-100">
+                                <h6 class="fw-bold text-primary mb-2">📊 Nuestro enfoque</h6>
+                                <ul class="small mb-0 text-white-50">
+                                    <li><strong>Tipo:</strong> Comparamos países usando números y casos reales</li>
+                                    <li><strong>Período:</strong> Desde 1950 hasta hoy (con más peso en los últimos 10 años)</li>
+                                    <li><strong>Qué comparamos:</strong> Países agrupados por cómo organizan su economía</li>
+                                    <li><strong>Bolivia:</strong> La incluimos como caso especial de modelo mixto</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="alert-custom p-3 h-100">
+                                <h6 class="fw-bold text-success mb-2">📈 Qué vamos a medir</h6>
+                                <ul class="small mb-0 text-white-50">
+                                    <li><strong>Riqueza por persona:</strong> PIB per cápita (ajustado por costo de vida)</li>
+                                    <li><strong>Crecimiento:</strong> Qué tanto crece la economía cada año</li>
+                                    <li><strong>Innovación:</strong> Cuántas patentes registran y qué tan innovadores son</li>
+                                    <li><strong>Tecnología:</strong> Inversión en investigación y acceso a internet</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="alert-custom p-3 h-100">
+                                <h6 class="fw-bold text-warning mb-2">🗂️ ¿De dónde sacamos los datos?</h6>
+                                <ul class="small mb-0 text-white-50">
+                                    <li>🌐 <strong>Banco Mundial:</strong> Datos de desarrollo de casi todos los países</li>
+                                    <li>📉 <strong>FMI:</strong> Proyecciones económicas globales</li>
+                                    <li>🔬 <strong>OCDE:</strong> Estudios de países desarrollados</li>
+                                    <li>💡 <strong>OMPI:</strong> Ranking mundial de innovación</li>
+                                    <li>🎓 <strong>UNESCO:</strong> Datos de educación</li>
+                                    <li>🇧🇴 <strong>INE Bolivia:</strong> Estadísticas oficiales de nuestro país</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="alert-custom p-3 h-100">
+                                <h6 class="fw-bold text-info mb-2">🔍 ¿Cómo elegimos la información?</h6>
+                                <ul class="small mb-0 text-white-50">
+                                    <li>✓ Solo usamos datos de instituciones oficiales y confiables</li>
+                                    <li>✓ Comparamos peras con peras (misma metodología para todos)</li>
+                                    <li>✓ Para temas de IA, usamos estudios revisados por expertos</li>
+                                    <li>✓ Todo tiene fuente: puedes verificar cada dato tú mismo</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-custom p-3">
+                        <h6 class="fw-bold text-danger mb-2">⚠️ Limitaciones que debemos tener en cuenta</h6>
+                        <ul class="small mb-0 text-white-50">
+                            <li>Comparar países es difícil: cada uno mide las cosas un poco distinto.</li>
+                            <li>Los datos antiguos (como de la URSS) son estimaciones, no registros perfectos.</li>
+                            <li>Algunos países (como Cuba) no reportan todos sus datos a organismos internacionales.</li>
+                            <li>Factores como guerras, pandemias o crisis globales también afectan los resultados.</li>
+                        </ul>
+                    </div>
+                    
+                    <small class="text-white-50 d-block mt-3"><i class="bi bi-book me-1"></i> Citas: Usamos formato APA (estándar académico). Todos los enlaces a fuentes están al final del trabajo.</small>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- BOTÓN DE NAVEGACIÓN A SIGUIENTE SECCIÓN -->
+    <div class="text-center mt-5 fade-up">
+        <a href="fundamentos.html" class="btn btn-primary-custom btn-lg px-5 py-3 rounded-pill">
+            Seguir a Fundamentos <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+        <p class="text-white-50 small mt-3 mb-0">Siguiente: ¿Qué es capitalismo, socialismo y modelos mixtos?</p>
+    </div>
+    
+</main>
+
+<!-- FOOTER -->
+<footer class="pt-5 pb-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <h5 class="text-white fw-bold mb-3"><i class="bi bi-graph-up-arrow me-2"></i>Capitalismo vs Socialismo</h5>
+                <p class="mb-1"><strong>Autor:</strong> Christian Daniel Laime Torrez</p>
+                <p class="mb-1"><strong>Universidad:</strong> Universidad Tecnológica Boliviana (UTB)</p>
+                <p class="mb-0"><strong>Ubicación:</strong> La Paz, Bolivia | <strong>Año:</strong> 2026</p>
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-white fw-semibold mb-3">📚 Contenido</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-1"><a href="introduccion.html">📖 Introducción</a></li>
+                    <li class="mb-1"><a href="fundamentos.html">🏛️ Fundamentos</a></li>
+                    <li class="mb-1"><a href="analisis.html">📊 Análisis</a></li>
+                    <li class="mb-1"><a href="tecnologia-ia.html">🤖 Tecnología & IA</a></li>
+                    <li class="mb-1"><a href="estadisticas.html">📈 Estadísticas</a></li>
+                    <li class="mb-1"><a href="conclusiones.html">✅ Conclusiones</a></li>
+                    <li class="mb-1"><a href="calculadora-pib.html">🧮 Calculadora PIB</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6 class="text-white fw-semibold mb-3">🔗 Fuentes oficiales</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-1"><a href="https://data.worldbank.org" target="_blank">Banco Mundial</a></li>
+                    <li class="mb-1"><a href="https://www.imf.org" target="_blank">Fondo Monetario Internacional</a></li>
+                    <li class="mb-1"><a href="https://stats.oecd.org" target="_blank">OCDE</a></li>
+                    <li class="mb-1"><a href="https://www.wipo.int" target="_blank">OMPI (GII)</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="my-4" style="border-color: rgba(255,255,255,0.15);">
+        <div class="text-center pt-2 small">
+            <span>© 2026 - Ensayo Académico - Universidad Tecnológica Boliviana</span><br>
+        </div>
+    </div>
+</footer>
+
+<script src="bootstrap/app.js"></script>
+<script src="static/app.js"></script>
+<script>
+    // Animación de entrada
+    document.addEventListener('DOMContentLoaded', function() {
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach((el, index) => {
+            el.style.transitionDelay = `${index * 0.1}s`;
+            observer.observe(el);
+        });
+    });
+</script>
+</body>
+</html>

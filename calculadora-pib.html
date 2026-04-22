@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora de PIB per cápita - Estima el Producto Interno Bruto y compáralo entre diferentes sistemas económicos">
+    <meta name="author" content="Christian Daniel Laime Torrez">
+    <title>Calculadora PIB | Capitalismo vs Socialismo - UTB 2026</title>
+    <link href="bootstrap/style.css" rel="stylesheet">
+    <link href="bootstrap/icons.css" rel="stylesheet">
+    <link href="static/style.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6d28d9;
+            --primary-dark: #5b21b6;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+        
+        * { font-family: 'Inter', sans-serif; }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2d1b4e 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a78bfa' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .navbar {
+            background: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c084fc, #f472b6, #fb923c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            padding: 0.5rem 1rem;
+            border-right: 2px solid rgba(139, 92, 246, 0.5);
+            margin-right: 1rem;
+        }
+        
+        .navbar-nav { gap: 0.3rem; }
+        
+        .navbar .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-radius: 50px;
+            padding: 8px 18px;
+            margin: 0 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .navbar .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .navbar .nav-link:hover::before { left: 100%; }
+        .navbar .nav-link:hover {
+            background: rgba(139, 92, 246, 0.3);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        .navbar .nav-link.active {
+            background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+            color: #1a1a2e !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #c084fc, #f472b6, #fb923c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .calculator-card {
+            background: rgba(30, 27, 75, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .formula-badge {
+            background: linear-gradient(135deg, rgba(102,126,234,0.2), rgba(118,75,162,0.2));
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .form-control-custom {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: white;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control-custom:focus {
+            background: rgba(15, 23, 42, 0.8);
+            border-color: #c084fc;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.2);
+            color: white;
+        }
+        
+        .form-control-custom::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        
+        .input-group-text-custom {
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #c084fc;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+        }
+        
+        .result-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        
+        .country-btn {
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .country-btn:hover {
+            background: rgba(139, 92, 246, 0.4);
+            transform: translateY(-2px);
+            color: white;
+        }
+        
+        .btn-calculate {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            padding: 14px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102,126,234,0.4);
+        }
+        
+        .alert-educational {
+            background: rgba(30, 27, 75, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 20px;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: rgba(255,255,255,0.85);
+            border-top: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        footer a {
+            color: #c084fc;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        footer a:hover { color: #f472b6; text-decoration: underline; }
+        
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .navbar-brand { font-size: 1.4rem; border-right: none; }
+            .formula-badge { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            <i class="bi bi-graph-up-arrow me-2"></i>Cap vs Soc
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto gap-2">
+                <li class="nav-item"><a class="nav-link" href="index.html">🏠 Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="introduccion.html">📖 Introducción</a></li>
+                <li class="nav-item"><a class="nav-link" href="fundamentos.html">🏛️ Fundamentos</a></li>
+                <li class="nav-item"><a class="nav-link" href="analisis.html">📊 Análisis</a></li>
+                <li class="nav-item"><a class="nav-link" href="tecnologia-ia.html">🤖 Tecnología & IA</a></li>
+                <li class="nav-item"><a class="nav-link" href="estadisticas.html">📈 Estadísticas</a></li>
+                <li class="nav-item"><a class="nav-link" href="conclusiones.html">✅ Conclusiones</a></li>
+                <li class="nav-item"><a class="nav-link active" href="calculadora-pib.html">🧮 Calculadora PIB</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5" style="margin-top: 80px;">
+    
+    <div class="text-center mb-5 fade-up">
+        <h1 class="gradient-text fw-bold mb-3 display-5">🧮 Calculadora de PIB per cápita</h1>
+        <p class="lead text-white-50 mb-3">Estima el Producto Interno Bruto por persona usando el <strong>método del gasto</strong></p>
+        <div class="d-inline-block">
+            <span class="formula-badge">📐 PIB = C + I + G + (X - M)</span>
+        </div>
+        <p class="small text-white-50 mt-2">
+            C = Consumo • I = Inversión • G = Gasto público • X = Exportaciones • M = Importaciones
+        </p>
+    </div>
+    
+    <div class="row justify-content-center fade-up">
+        <div class="col-lg-10">
+            <div class="calculator-card p-4 p-md-5">
+                
+                <div class="text-center mb-4">
+                    <label class="text-white-50 small mb-2 d-block">📌 Cargar ejemplo de un país:</label>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <button type="button" class="country-btn" data-country="eeuu">🇺🇸 EE.UU.</button>
+                        <button type="button" class="country-btn" data-country="china">🇨🇳 China</button>
+                        <button type="button" class="country-btn" data-country="suecia">🇸🇪 Suecia</button>
+                        <button type="button" class="country-btn" data-country="bolivia">🇧🇴 Bolivia</button>
+                        <button type="button" class="country-btn" data-country="corea">🇰🇷 Corea del Sur</button>
+                    </div>
+                </div>
+                
+                <form id="pibForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-white fw-semibold">🛒 Consumo privado (C)</label>
+                            <div class="input-group">
+                                <span class="input-group-text input-group-text-custom">$</span>
+                                <input type="number" class="form-control form-control-custom" id="consumo" placeholder="Ej: 50000" step="any" value="50000">
+                                <span class="input-group-text input-group-text-custom">millones</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-white fw-semibold">🏭 Inversión (I)</label>
+                            <div class="input-group">
+                                <span class="input-group-text input-group-text-custom">$</span>
+                                <input type="number" class="form-control form-control-custom" id="inversion" placeholder="Ej: 15000" step="any" value="15000">
+                                <span class="input-group-text input-group-text-custom">millones</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-white fw-semibold">🏛️ Gasto público (G)</label>
+                            <div class="input-group">
+                                <span class="input-group-text input-group-text-custom">$</span>
+                                <input type="number" class="form-control form-control-custom" id="gasto" placeholder="Ej: 20000" step="any" value="20000">
+                                <span class="input-group-text input-group-text-custom">millones</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-white fw-semibold">📦 Exportaciones (X)</label>
+                            <div class="input-group">
+                                <span class="input-group-text input-group-text-custom">$</span>
+                                <input type="number" class="form-control form-control-custom" id="exportaciones" placeholder="Ej: 12000" step="any" value="12000">
+                                <span class="input-group-text input-group-text-custom">millones</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-white fw-semibold">📥 Importaciones (M)</label>
+                            <div class="input-group">
+                                <span class="input-group-text input-group-text-custom">$</span>
+                                <input type="number" class="form-control form-control-custom" id="importaciones" placeholder="Ej: 10000" step="any" value="10000">
+                                <span class="input-group-text input-group-text-custom">millones</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-white fw-semibold">👥 Población</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control form-control-custom" id="poblacion" placeholder="Ej: 335000000" step="any" value="335000000">
+                                <span class="input-group-text input-group-text-custom">habitantes</span>
+                            </div>
+                            <small class="text-white-50">Para calcular el PIB per cápita</small>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-calculate w-100 text-white">
+                            <i class="bi bi-calculator-fill me-2"></i>Calcular PIB
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="resultado" class="result-box p-4 mt-4 d-none">
+                    <div class="text-center">
+                        <h5 class="mb-3 text-white opacity-75">📊 Resultado del cálculo</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <p class="mb-1 small text-white opacity-75">PIB Total</p>
+                                <h2 class="fw-bold mb-0 text-white" id="pibTotal">$0</h2>
+                                <small class="text-white opacity-75">millones de USD</small>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1 small text-white opacity-75">PIB per cápita</p>
+                                <h3 class="fw-bold mb-0 text-white" id="pibPerCapita">$0</h3>
+                                <small class="text-white opacity-75">USD por persona</small>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-2 border-top border-white border-opacity-25">
+                            <p class="small mb-0 text-white opacity-75">
+                                <i class="bi bi-info-circle me-1"></i> Cálculo basado en el método del gasto: PIB = C + I + G + (X - M)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    
+    <div class="row justify-content-center mt-5 fade-up">
+        <div class="col-lg-10">
+            <div class="alert-educational p-4">
+                <h6 class="fw-bold mb-3 text-white"><i class="bi bi-book-half me-2 text-primary"></i>📚 ¿Cómo se calcula el PIB en la vida real?</h6>
+                <p class="small text-white-50 mb-3">
+                    En la práctica, los organismos oficiales (INE, Banco Mundial, FMI) usan tres métodos complementarios para calcular el PIB:
+                </p>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <div class="bg-dark bg-opacity-25 p-2 rounded text-center">
+                            <strong class="text-primary">Método del gasto</strong>
+                            <p class="small text-white-50 mb-0">PIB = C + I + G + (X - M)</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="bg-dark bg-opacity-25 p-2 rounded text-center">
+                            <strong class="text-success">Método del ingreso</strong>
+                            <p class="small text-white-50 mb-0">Suma de salarios, rentas, intereses y beneficios</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="bg-dark bg-opacity-25 p-2 rounded text-center">
+                            <strong class="text-warning">Método del valor agregado</strong>
+                            <p class="small text-white-50 mb-0">Suma del valor en cada etapa productiva</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="small text-white-50 mb-0">
+                    <strong class="text-info">Para Bolivia:</strong> El INE publica el PIB oficial trimestralmente en 
+                    <a href="https://www.ine.gob.bo" target="_blank" class="text-info">www.ine.gob.bo</a>. 
+                    El PIB per cápita de Bolivia en 2023 fue de ~$9,360 (PPP).
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-5 fade-up">
+        <p class="text-white-50 mb-3">¿Quieres comparar con datos reales?</p>
+        <a href="estadisticas.html" class="btn btn-outline-light btn-lg px-4 py-2 rounded-pill me-2 mb-2">
+            <i class="bi bi-table me-2"></i>Ver estadísticas
+        </a>
+        <a href="conclusiones.html" class="btn btn-outline-light btn-lg px-4 py-2 rounded-pill mb-2">
+            Ver conclusiones <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+    </div>
+    
+</main>
+
+<footer class="pt-5 pb-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <h5 class="text-white fw-bold mb-3"><i class="bi bi-graph-up-arrow me-2"></i>Capitalismo vs Socialismo</h5>
+                <p class="mb-1"><strong>Autor:</strong> Christian Daniel Laime Torrez</p>
+                <p class="mb-1"><strong>Universidad:</strong> Universidad Tecnológica Boliviana (UTB)</p>
+                <p class="mb-0"><strong>Ubicación:</strong> La Paz, Bolivia | <strong>Año:</strong> 2026</p>
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-white fw-semibold mb-3">📚 Contenido</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-1"><a href="introduccion.html">📖 Introducción</a></li>
+                    <li class="mb-1"><a href="fundamentos.html">🏛️ Fundamentos</a></li>
+                    <li class="mb-1"><a href="analisis.html">📊 Análisis</a></li>
+                    <li class="mb-1"><a href="tecnologia-ia.html">🤖 Tecnología & IA</a></li>
+                    <li class="mb-1"><a href="estadisticas.html">📈 Estadísticas</a></li>
+                    <li class="mb-1"><a href="conclusiones.html">✅ Conclusiones</a></li>
+                    <li class="mb-1"><a href="calculadora-pib.html">🧮 Calculadora PIB</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6 class="text-white fw-semibold mb-3">🔗 Fuentes oficiales</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-1"><a href="https://data.worldbank.org" target="_blank">Banco Mundial</a></li>
+                    <li class="mb-1"><a href="https://www.imf.org" target="_blank">FMI</a></li>
+                    <li class="mb-1"><a href="https://stats.oecd.org" target="_blank">OCDE</a></li>
+                    <li class="mb-1"><a href="https://www.wipo.int" target="_blank">OMPI</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="my-4" style="border-color: rgba(255,255,255,0.15);">
+        <div class="text-center pt-2 small">
+            <span>© 2026 - Ensayo Académico - Universidad Tecnológica Boliviana</span><br>
+        </div>
+    </div>
+</footer>
+
+<script src="bootstrap/app.js"></script>
+<script src="static/app.js"></script>
+<script>
+    const countriesData = {
+        eeuu: { consumo: 16000000, inversion: 4500000, gasto: 4500000, exportaciones: 2500000, importaciones: 3200000, poblacion: 335000000 },
+        china: { consumo: 6500000, inversion: 7000000, gasto: 4000000, exportaciones: 3500000, importaciones: 2800000, poblacion: 1412000000 },
+        suecia: { consumo: 250000, inversion: 120000, gasto: 150000, exportaciones: 180000, importaciones: 160000, poblacion: 10500000 },
+        bolivia: { consumo: 25000, inversion: 8000, gasto: 12000, exportaciones: 11000, importaciones: 10000, poblacion: 12000000 },
+        corea: { consumo: 800000, inversion: 500000, gasto: 300000, exportaciones: 650000, importaciones: 600000, poblacion: 51700000 }
+    };
+    
+    function calcularPIB() {
+        const C = parseFloat(document.getElementById('consumo').value) || 0;
+        const I = parseFloat(document.getElementById('inversion').value) || 0;
+        const G = parseFloat(document.getElementById('gasto').value) || 0;
+        const X = parseFloat(document.getElementById('exportaciones').value) || 0;
+        const M = parseFloat(document.getElementById('importaciones').value) || 0;
+        const poblacion = parseFloat(document.getElementById('poblacion').value) || 0;
+        
+        const pibTotal = C + I + G + (X - M);
+        const pibPerCapita = poblacion > 0 ? (pibTotal * 1000000) / poblacion : 0;
+        
+        document.getElementById('pibTotal').innerHTML = '$' + pibTotal.toLocaleString('es-BO') + ' M';
+        document.getElementById('pibPerCapita').innerHTML = poblacion > 0 
+            ? '$' + Math.round(pibPerCapita).toLocaleString('es-BO') 
+            : 'N/D';
+        
+        const resultado = document.getElementById('resultado');
+        resultado.classList.remove('d-none');
+        resultado.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    
+    function cargarPais(paisKey) {
+        const pais = countriesData[paisKey];
+        if (pais) {
+            document.getElementById('consumo').value = pais.consumo;
+            document.getElementById('inversion').value = pais.inversion;
+            document.getElementById('gasto').value = pais.gasto;
+            document.getElementById('exportaciones').value = pais.exportaciones;
+            document.getElementById('importaciones').value = pais.importaciones;
+            document.getElementById('poblacion').value = pais.poblacion;
+            calcularPIB();
+        }
+    }
+    
+    document.getElementById('pibForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        calcularPIB();
+    });
+    
+    document.querySelectorAll('.country-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            cargarPais(this.getAttribute('data-country'));
+        });
+    });
+    
+    document.querySelectorAll('#pibForm input').forEach(input => {
+        input.addEventListener('input', function() {
+            document.getElementById('resultado').classList.add('d-none');
+        });
+    });
+    
+    calcularPIB();
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach((el, index) => {
+            el.style.transitionDelay = `${index * 0.1}s`;
+            observer.observe(el);
+        });
+    });
+</script>
+</body>
+</html>

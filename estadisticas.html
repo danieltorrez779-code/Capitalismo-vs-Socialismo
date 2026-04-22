@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estadísticas clave: PIB, crecimiento, innovación y tecnología comparados por sistema económico - Capitalismo vs Socialismo">
+    <meta name="author" content="Christian Daniel Laime Torrez">
+    <title>Estadísticas | Capitalismo vs Socialismo - UTB 2026</title>
+    <link href="bootstrap/style.css" rel="stylesheet">
+    <link href="bootstrap/icons.css" rel="stylesheet">
+    <link href="static/style.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6d28d9;
+            --primary-dark: #5b21b6;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+        
+        * { font-family: 'Inter', sans-serif; }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2d1b4e 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Patrón de fondo decorativo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a78bfa' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Navbar moderno */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c084fc, #f472b6, #fb923c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            padding: 0.5rem 1rem;
+            border-right: 2px solid rgba(139, 92, 246, 0.5);
+            margin-right: 1rem;
+        }
+        
+        .navbar-nav { gap: 0.3rem; }
+        
+        .navbar .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-radius: 50px;
+            padding: 8px 18px;
+            margin: 0 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .navbar .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .navbar .nav-link:hover::before { left: 100%; }
+        .navbar .nav-link:hover {
+            background: rgba(139, 92, 246, 0.3);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        .navbar .nav-link.active {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #c084fc, #f472b6, #fb923c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Tarjetas de estadísticas */
+        .stat-card {
+            background: rgba(30, 27, 75, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(139, 92, 246, 0.6);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Alert Bolivia */
+        .alert-bolivia {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            border-radius: 20px;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        /* Tabla moderna */
+        .table-custom {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .table-custom th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-weight: 600;
+        }
+        
+        .table-custom td {
+            color: rgba(255,255,255,0.85);
+            padding: 12px;
+            border-color: rgba(139, 92, 246, 0.2);
+            vertical-align: middle;
+        }
+        
+        .table-custom tr:hover td {
+            background: rgba(139, 92, 246, 0.1);
+        }
+        
+        .badge-cap {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+        }
+        
+        .badge-mix {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+            color: #1a1a2e;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+        }
+        
+        .badge-hyb {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+        }
+        
+        .badge-soc {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+        }
+        
+        /* Tarjetas de gráficos */
+        .graph-card {
+            background: rgba(30, 27, 75, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            transition: all 0.3s;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            height: 100%;
+        }
+        
+        .graph-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(139, 92, 246, 0.6);
+        }
+        
+        /* Botones */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102,126,234,0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: rgba(255,255,255,0.85);
+            border-top: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        footer a {
+            color: #c084fc;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        footer a:hover { color: #f472b6; text-decoration: underline; }
+        
+        /* Animaciones */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .navbar-brand { font-size: 1.4rem; border-right: none; }
+            .stat-number { font-size: 2rem; }
+            .table-custom th, .table-custom td { font-size: 0.7rem; padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            <i class="bi bi-graph-up-arrow me-2"></i>Cap vs Soc
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto gap-2">
+                <li class="nav-item"><a class="nav-link" href="index.html">🏠 Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="introduccion.html">📖 Introducción</a></li>
+                <li class="nav-item"><a class="nav-link" href="fundamentos.html">🏛️ Fundamentos</a></li>
+                <li class="nav-item"><a class="nav-link" href="analisis.html">📊 Análisis</a></li>
+                <li class="nav-item"><a class="nav-link" href="tecnologia-ia.html">🤖 Tecnología & IA</a></li>
+                <li class="nav-item"><a class="nav-link active" href="estadisticas.html">📈 Estadísticas</a></li>
+                <li class="nav-item"><a class="nav-link" href="conclusiones.html">✅ Conclusiones</a></li>
+                <li class="nav-item"><a class="nav-link" href="calculadora-pib.html">🧮 Calculadora PIB</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5" style="margin-top: 80px;">
+    <h1 class="text-center gradient-text fw-bold mb-3 display-5">📊 Estadísticas clave</h1>
+    <p class="text-center text-white-50 mb-5 lead">
+        Los números no mienten, pero hay que saber leerlos. Aquí presentamos datos oficiales para comparar sistemas económicos de forma objetiva.
+    </p>
+    
+    <!-- CONTADORES ANIMADOS -->
+    <div class="row g-4 text-center mb-5">
+        <div class="col-md-3 col-6">
+            <div class="stat-card fade-up">
+                <div class="stat-number" id="counter1">0</div>
+                <p class="fw-bold mt-2 mb-1 text-white">PIB per cápita EE.UU.</p>
+                <small class="text-white-50">PPP USD, 2023 • World Bank</small>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card fade-up">
+                <div class="stat-number" id="counter2">0</div>
+                <p class="fw-bold mt-2 mb-1 text-white">Crecimiento anual China</p>
+                <small class="text-white-50">Promedio reciente • IMF</small>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card fade-up">
+                <div class="stat-number" id="counter3">0</div>
+                <p class="fw-bold mt-2 mb-1 text-white">I+D Corea del Sur</p>
+                <small class="text-white-50">% del PIB • OECD 2024</small>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card fade-up">
+                <div class="stat-number" id="counter4">0</div>
+                <p class="fw-bold mt-2 mb-1 text-white">GII Suecia</p>
+                <small class="text-white-50">Índice Innovación 2024 • WIPO</small>
+            </div>
+        </div>
+    </div>
+    
+    <!-- BOLIVIA DESTACADA -->
+    <div class="alert-bolivia p-4 mb-5 fade-up">
+        <h5 class="fw-bold mb-3"><i class="bi bi-flag-fill me-2 text-warning"></i>🇧🇴 Bolivia en números</h5>
+        <div class="row g-3">
+            <div class="col-md-3 col-6 text-center">
+                <div class="display-6 fw-bold text-white">$9,360</div>
+                <small class="d-block text-white-50">PIB per cápita (PPP)</small>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+                <div class="display-6 fw-bold text-success">3.8%</div>
+                <small class="d-block text-white-50">Crecimiento promedio (2010-2019)</small>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+                <div class="display-6 fw-bold text-warning">0.2%</div>
+                <small class="d-block text-white-50">Inversión en I+D (% PIB)</small>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+                <div class="display-6 fw-bold text-info">27.1</div>
+                <small class="d-block text-white-50">Índice Global de Innovación</small>
+            </div>
+        </div>
+        <p class="mb-0 mt-3 small text-white-50">
+            <strong class="text-info">Contexto:</strong> Bolivia muestra una trayectoria de convergencia moderada. El desafío es acelerar la diversificación productiva y aumentar la inversión en tecnología para cerrar brechas con economías más desarrolladas. <em>Fuentes: INE Bolivia, World Bank, WIPO</em>
+        </p>
+    </div>
+    
+    <!-- TABLA COMPARATIVA COMPLETA -->
+    <div class="fade-up">
+        <h4 class="gradient-text fw-bold mb-3">📈 Comparación internacional de indicadores clave</h4>
+        <p class="text-white-50 small mb-4">
+            <i class="bi bi-info-circle me-1"></i> PPP = Paridad de Poder Adquisitivo (ajusta por costo de vida). GII = Índice Global de Innovación (0-100). Datos más recientes disponibles (2023-2024).
+        </p>
+        
+        <div class="table-responsive">
+            <table class="table table-custom">
+                <thead>
+                    <tr>
+                        <th>País</th>
+                        <th>Sistema</th>
+                        <th>PIB per cápita (PPP USD)</th>
+                        <th>Crecimiento anual</th>
+                        <th>I+D (% PIB)</th>
+                        <th>GII 2024</th>
+                        <th>Acceso a internet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong class="text-white">🇺🇸 EE.UU.</strong></td><td><span class="badge-cap">Capitalismo</span></td><td>$76,398</td><td>2.1%</td><td>3.5%</td><td>62.4</td><td>92%</td></tr>
+                    <tr><td><strong class="text-white">🇩🇪 Alemania</strong></td><td><span class="badge-cap">Capitalismo</span></td><td>$66,220</td><td>1.4%</td><td>3.1%</td><td>58.1</td><td>96%</td></tr>
+                    <tr><td><strong class="text-white">🇰🇷 Corea del Sur</strong></td><td><span class="badge-cap">Capitalismo</span></td><td>$33,121</td><td>2.8%</td><td>4.9%</td><td>60.9</td><td>97%</td></tr>
+                    <tr><td><strong class="text-white">🇨🇱 Chile</strong></td><td><span class="badge-cap">Capitalismo</span></td><td>$26,890</td><td>1.9%</td><td>0.4%</td><td>32.6</td><td>93%</td></tr>
+                    <tr style="background: rgba(67, 233, 123, 0.1);"><td><strong class="text-white">🇨🇳 China</strong></td><td><span class="badge-mix">Mixto</span></td><td>$25,190</td><td>6.5%</td><td>2.6%</td><td>56.3</td><td>75%</td></tr>
+                    <tr><td><strong class="text-white">🇻🇳 Vietnam</strong></td><td><span class="badge-mix">Mixto</span></td><td>$13,430</td><td>6.2%</td><td>0.9%</td><td>36.2</td><td>73%</td></tr>
+                    <tr><td><strong class="text-white">🇸🇪 Suecia</strong></td><td><span class="badge-hyb">Híbrido</span></td><td>$61,350</td><td>1.8%</td><td>3.4%</td><td>64.5</td><td>98%</td></tr>
+                    <tr style="background: rgba(139, 92, 246, 0.15);"><td><strong class="text-white">🇧🇴 Bolivia</strong></td><td><span class="badge-mix">Mixto (plural)</span></td><td>$9,360</td><td>3.8%*</td><td>0.2%</td><td>27.1</td><td>55%</td></tr>
+                    <tr><td><strong class="text-white">🇨🇺 Cuba</strong></td><td><span class="badge-soc">Socialismo</span></td><td>$9,500**</td><td>1.2%**</td><td>N/D</td><td>N/D</td><td>40%**</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <p class="small text-white-50 mt-2">
+            <i class="bi bi-info-circle me-1"></i> Fuentes: World Bank Open Data (2024), WIPO Global Innovation Index (2024), OECD Statistics, INE Bolivia. 
+            *Crecimiento de Bolivia desacelerado post-2019. **Datos estimados por limitaciones en reporting oficial.
+        </p>
+    </div>
+    
+    <!-- IDEAS DE GRÁFICOS DESDE LA TABLA -->
+    <div class="fade-up">
+        <h4 class="gradient-text fw-bold mb-4">📊 Visualiza los datos de la tabla</h4>
+        <div class="row g-3 mb-5">
+            
+            <!-- Gráfico 1 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="graph-card p-3">
+                    <div class="text-center">
+                        <div class="display-6 mb-2">📈</div>
+                        <h6 class="fw-bold text-primary">PIB per cápita por sistema</h6>
+                        <p class="small text-white-50 mb-2">Columnas: País + Sistema + PIB per cápita</p>
+                        <p class="small text-white-50 mb-2">Tipo: Barras horizontales</p>
+                        <p class="small text-white-50">Insight: Muestra la brecha de ingresos y casos de convergencia como China.</p>
+                        <div class="mt-2">
+                            <span class="badge-cap me-1">Capitalismo</span>
+                            <span class="badge-mix me-1">Mixto</span>
+                            <span class="badge-hyb">Híbrido</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gráfico 2 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="graph-card p-3">
+                    <div class="text-center">
+                        <div class="display-6 mb-2">📉</div>
+                        <h6 class="fw-bold text-success">Crecimiento vs Innovación</h6>
+                        <p class="small text-white-50 mb-2">Columnas: Crecimiento anual + GII 2024</p>
+                        <p class="small text-white-50 mb-2">Tipo: Dispersión (Scatter)</p>
+                        <p class="small text-white-50">Insight: ¿Crecer rápido = innovar más? China crece más (6.5%), pero Suecia innova más (64.5).</p>
+                        <small class="text-white-50">Tamaño del punto = PIB per cápita</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gráfico 3 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="graph-card p-3">
+                    <div class="text-center">
+                        <div class="display-6 mb-2">🔬</div>
+                        <h6 class="fw-bold text-warning">Inversión en I+D (% PIB)</h6>
+                        <p class="small text-white-50 mb-2">Columnas: País + I+D (% PIB)</p>
+                        <p class="small text-white-50 mb-2">Tipo: Barras verticales</p>
+                        <p class="small text-white-50">Insight: Bolivia (0.2%) está muy por debajo del promedio global (~2.5%), limitando su innovación.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gráfico 4 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="graph-card p-3">
+                    <div class="text-center">
+                        <div class="display-6 mb-2">🌐</div>
+                        <h6 class="fw-bold text-info">Acceso a internet</h6>
+                        <p class="small text-white-50 mb-2">Columnas: Sistema + Acceso a internet</p>
+                        <p class="small text-white-50 mb-2">Tipo: Barras agrupadas</p>
+                        <p class="small text-white-50">Insight: La tecnología solo beneficia a quien accede a ella. Cerrar la brecha digital es clave.</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- BOTÓN DE NAVEGACIÓN -->
+    <div class="text-center mt-4 fade-up">
+        <a href="conclusiones.html" class="btn btn-primary-custom btn-lg px-5 py-3 rounded-pill">
+            Ir a Conclusiones <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+        <p class="text-white-50 small mt-3 mb-0">Siguiente: Hallazgos principales y recomendaciones finales</p>
+    </div>
+    
+</main>
+
+<!-- FOOTER -->
+<footer class="pt-5 pb-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <h5 class="text-white fw-bold mb-3"><i class="bi bi-graph-up-arrow me-2"></i>Capitalismo vs Socialismo</h5>
+                <p class="mb-1"><strong>Autor:</strong> Christian Daniel Laime Torrez</p>
+                <p class="mb-1"><strong>Universidad:</strong> Universidad Tecnológica Boliviana (UTB)</p>
+                <p class="mb-0"><strong>Ubicación:</strong> La Paz, Bolivia | <strong>Año:</strong> 2026</p>
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-white fw-semibold mb-3">📚 Contenido</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-1"><a href="introduccion.html">📖 Introducción</a></li>
+                    <li class="mb-1"><a href="fundamentos.html">🏛️ Fundamentos</a></li>
+                    <li class="mb-1"><a href="analisis.html">📊 Análisis</a></li>
+                    <li class="mb-1"><a href="tecnologia-ia.html">🤖 Tecnología & IA</a></li>
+                    <li class="mb-1"><a href="estadisticas.html">📈 Estadísticas</a></li>
+                    <li class="mb-1"><a href="conclusiones.html">✅ Conclusiones</a></li>
+                    <li class="mb-1"><a href="calculadora-pib.html">🧮 Calculadora PIB</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6 class="text-white fw-semibold mb-3">🔗 Fuentes oficiales</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-1"><a href="https://data.worldbank.org" target="_blank">Banco Mundial</a></li>
+                    <li class="mb-1"><a href="https://www.imf.org" target="_blank">Fondo Monetario Internacional</a></li>
+                    <li class="mb-1"><a href="https://stats.oecd.org" target="_blank">OCDE</a></li>
+                    <li class="mb-1"><a href="https://www.wipo.int" target="_blank">OMPI (GII)</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="my-4" style="border-color: rgba(255,255,255,0.15);">
+        <div class="text-center pt-2 small">
+            <span>© 2026 - Ensayo Académico - Universidad Tecnológica Boliviana</span><br>
+        </div>
+    </div>
+</footer>
+
+<script src="bootstrap/app.js"></script>
+<script src="static/app.js"></script>
+<script>
+    // Animación de entrada
+    document.addEventListener('DOMContentLoaded', function() {
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        
+        fadeElements.forEach((el, index) => {
+            el.style.transitionDelay = `${index * 0.05}s`;
+            observer.observe(el);
+        });
+        
+        // Contadores animados
+        const counters = [
+            { id: 'counter1', target: 76398, isDecimal: false, suffix: '' },
+            { id: 'counter2', target: 6.5, isDecimal: true, suffix: '%' },
+            { id: 'counter3', target: 4.9, isDecimal: true, suffix: '%' },
+            { id: 'counter4', target: 64.5, isDecimal: true, suffix: '' }
+        ];
+        
+        counters.forEach(counter => {
+            const element = document.getElementById(counter.id);
+            if (!element) return;
+            
+            const observerCounter = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    let start = 0;
+                    const duration = 2000;
+                    const stepTime = 16;
+                    const steps = duration / stepTime;
+                    const increment = counter.target / steps;
+                    
+                    const timer = setInterval(() => {
+                        start += increment;
+                        if (start >= counter.target) {
+                            let finalValue = counter.isDecimal ? counter.target.toFixed(1) : Math.round(counter.target);
+                            element.innerText = finalValue + counter.suffix;
+                            clearInterval(timer);
+                        } else {
+                            let currentValue = counter.isDecimal ? start.toFixed(1) : Math.floor(start);
+                            element.innerText = currentValue + counter.suffix;
+                        }
+                    }, stepTime);
+                    
+                    observerCounter.disconnect();
+                }
+            }, { threshold: 0.5 });
+            
+            observerCounter.observe(element);
+        });
+    });
+</script>
+</body>
+</html>

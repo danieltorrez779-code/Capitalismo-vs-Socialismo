@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tecnología e IA: Cómo influyen en el crecimiento económico bajo diferentes sistemas - Capitalismo vs Socialismo">
+    <meta name="author" content="Christian Daniel Laime Torrez">
+    <title>Tecnología e IA | Capitalismo vs Socialismo - UTB 2026</title>
+    <link href="bootstrap/style.css" rel="stylesheet">
+    <link href="bootstrap/icons.css" rel="stylesheet">
+    <link href="static/style.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6d28d9;
+            --primary-dark: #5b21b6;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+        
+        * { font-family: 'Inter', sans-serif; }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2d1b4e 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Patrón de fondo decorativo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a78bfa' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Navbar moderno */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c084fc, #f472b6, #fb923c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            padding: 0.5rem 1rem;
+            border-right: 2px solid rgba(139, 92, 246, 0.5);
+            margin-right: 1rem;
+        }
+        
+        .navbar-nav { gap: 0.3rem; }
+        
+        .navbar .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-radius: 50px;
+            padding: 8px 18px;
+            margin: 0 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .navbar .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .navbar .nav-link:hover::before { left: 100%; }
+        .navbar .nav-link:hover {
+            background: rgba(139, 92, 246, 0.3);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        .navbar .nav-link.active {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #c084fc, #f472b6, #fb923c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Tarjetas de tecnología */
+        .tech-card {
+            background: rgba(30, 27, 75, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            transition: all 0.3s;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(139, 92, 246, 0.6);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .tech-card .card-img-top {
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        /* Tarjetas de comparación sistemas */
+        .system-card {
+            background: rgba(30, 27, 75, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .system-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(139, 92, 246, 0.6);
+        }
+        
+        .card-header-cap {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px 20px 0 0;
+            padding: 1rem;
+        }
+        
+        .card-header-mix {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+            border-radius: 20px 20px 0 0;
+            padding: 1rem;
+            color: #1a1a2e;
+        }
+        
+        /* Alert Bolivia */
+        .alert-bolivia {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            border-radius: 20px;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        /* Botones */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102,126,234,0.4);
+        }
+        
+        .btn-outline-cap {
+            border: 1px solid #667eea;
+            color: #667eea;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline-cap:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-mix {
+            border: 1px solid #43e97b;
+            color: #43e97b;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline-mix:hover {
+            background: #43e97b;
+            color: #1a1a2e;
+            transform: translateY(-2px);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: rgba(255,255,255,0.85);
+            border-top: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        footer a {
+            color: #c084fc;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        footer a:hover { color: #f472b6; text-decoration: underline; }
+        
+        /* Animaciones */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .navbar-brand { font-size: 1.4rem; border-right: none; }
+            .tech-card .card-img-top { height: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            <i class="bi bi-graph-up-arrow me-2"></i>Cap vs Soc
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto gap-2">
+                <li class="nav-item"><a class="nav-link" href="index.html">🏠 Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="introduccion.html">📖 Introducción</a></li>
+                <li class="nav-item"><a class="nav-link" href="fundamentos.html">🏛️ Fundamentos</a></li>
+                <li class="nav-item"><a class="nav-link" href="analisis.html">📊 Análisis</a></li>
+                <li class="nav-item"><a class="nav-link active" href="tecnologia-ia.html">🤖 Tecnología & IA</a></li>
+                <li class="nav-item"><a class="nav-link" href="estadisticas.html">📈 Estadísticas</a></li>
+                <li class="nav-item"><a class="nav-link" href="conclusiones.html">✅ Conclusiones</a></li>
+                <li class="nav-item"><a class="nav-link" href="calculadora-pib.html">🧮 Calculadora PIB</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5" style="margin-top: 80px;">
+    <h2 class="text-center gradient-text fw-bold mb-3 display-5">🤖 Tecnología, IA y brechas digitales</h2>
+    <p class="text-center text-white-50 mb-5 lead">
+        La inteligencia artificial no es magia: es una herramienta. Lo importante es <strong class="text-white">quién la usa, para qué y con qué reglas</strong>.
+    </p>
+    
+    <!-- TARJETAS PRINCIPALES -->
+    <div class="row g-4 mb-5">
+        
+        <!-- CARD 1: IMPACTO DE IA EN PRODUCTIVIDAD -->
+        <div class="col-md-4">
+            <div class="tech-card fade-up">
+                <img src="assets/img/1.jpeg" class="card-img-top" alt="IA y productividad">
+                <div class="card-body p-4">
+                    <h5 class="card-title fw-bold text-white">📈 Impacto de la IA en productividad</h5>
+                    <p class="card-text small text-white-50">
+                        La inteligencia artificial ayuda a analizar datos, automatizar tareas repetitivas y tomar decisiones más rápidas. Esto puede hacer que las economías crezcan más.
+                    </p>
+                    <div class="alert alert-dark border-start border-4 border-primary small mb-3 bg-dark bg-opacity-50">
+                        <i class="bi bi-bar-chart-fill text-primary me-1"></i>
+                        <strong>Dato clave:</strong> Se estima que la IA podría añadir ~$15.7 billones a la economía global para 2030 (McKinsey, 2023).
+                    </div>
+                    <p class="small text-white-50 mb-3"><strong class="text-primary">¿Capitalismo o socialismo?</strong> Bajo capitalismo, la IA se adopta más rápido porque las empresas compiten por usarla. Pero también puede aumentar la desigualdad.</p>
+                    <button type="button" class="btn btn-outline-cap btn-sm" data-bs-toggle="modal" data-bs-target="#fuenteModal1">
+                        <i class="bi bi-file-text me-1"></i> Ver fuente completa
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CARD 2: EDUCACIÓN STEM -->
+        <div class="col-md-4">
+            <div class="tech-card fade-up">
+                <img src="assets/img/2.jpg" class="card-img-top" alt="Educación STEM">
+                <div class="card-body p-4">
+                    <h5 class="card-title fw-bold text-white">🎓 Educación STEM y competencias digitales</h5>
+                    <p class="card-text small text-white-50">
+                        STEM = Ciencia, Tecnología, Ingeniería y Matemáticas. Países que invierten en estas materias desde la escuela se adaptan mejor a la economía digital.
+                    </p>
+                    <div class="alert alert-dark border-start border-4 border-success small mb-3 bg-dark bg-opacity-50">
+                        <i class="bi bi-bar-chart-fill text-success me-1"></i>
+                        <strong>Dato clave:</strong> Corea del Sur destina ~4.9% de su PIB a I+D y tiene ~97% de acceso a internet (OECD, 2024).
+                    </div>
+                    <p class="small text-white-50 mb-3"><strong class="text-success">Modelos mixtos:</strong> Suecia combina educación pública de calidad con alianzas empresa-universidad.</p>
+                    <button type="button" class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#fuenteModal2">
+                        <i class="bi bi-file-text me-1"></i> Ver fuentes OECD/UNESCO
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CARD 3: BRECHA DIGITAL -->
+        <div class="col-md-4">
+            <div class="tech-card fade-up">
+                <img src="assets/img/3.jpg" class="card-img-top" alt="Brecha digital">
+                <div class="card-body p-4">
+                    <h5 class="card-title fw-bold text-white">🌍 Brecha digital Norte-Sur</h5>
+                    <p class="card-text small text-white-50">
+                        No todos los países tienen el mismo acceso a internet, computadoras o formación digital. Esto hace que la tecnología beneficie más a unos que a otros.
+                    </p>
+                    <div class="alert alert-dark border-start border-4 border-warning small mb-3 bg-dark bg-opacity-50">
+                        <i class="bi bi-bar-chart-fill text-warning me-1"></i>
+                        <strong>Dato clave:</strong> Corea del Sur: 97% acceso a internet vs Bolivia: ~55% (World Bank, 2023).
+                    </div>
+                    <p class="small text-white-50 mb-3"><strong class="text-warning">¿Qué lo causa?</strong> Instituciones débiles, falta de políticas públicas y desigualdad educativa.</p>
+                    <button type="button" class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#fuenteModal3">
+                        <i class="bi bi-file-text me-1"></i> Ver estudio Nature 2018
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- COMPARACIÓN: IA BAJO DIFERENTES SISTEMAS -->
+    <h4 class="gradient-text fw-bold mb-4 text-center">🔍 ¿Cómo influye el sistema económico en el desarrollo de la IA?</h4>
+    
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="system-card fade-up">
+                <div class="card-header-cap text-white fw-bold text-center">
+                    💼 IA bajo Capitalismo
+                </div>
+                <div class="card-body p-4">
+                    <h6 class="fw-bold text-white">¿Cómo funciona?</h6>
+                    <ul class="small text-white-50 mb-3">
+                        <li>Empresas privadas compiten por desarrollar y vender tecnologías de IA</li>
+                        <li>Inversión en I+D viene principalmente del sector privado</li>
+                        <li>Los datos se usan como "combustible" para entrenar modelos de IA</li>
+                    </ul>
+                    <h6 class="fw-bold text-success">✅ Ventajas</h6>
+                    <ul class="small text-white-50 mb-3">
+                        <li>Adopción rápida: las empresas innovan para no quedarse atrás</li>
+                        <li>Ecosistemas fuertes: Silicon Valley, Boston, Tel Aviv</li>
+                        <li>Productos que llegan rápido al mercado</li>
+                    </ul>
+                    <h6 class="fw-bold text-warning">⚠️ Desafíos</h6>
+                    <ul class="small text-white-50 mb-0">
+                        <li>Beneficios se concentran en pocas empresas y países</li>
+                        <li>Riesgo de desplazar empleos sin redes de protección</li>
+                        <li>Uso de datos personales sin suficiente regulación</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="system-card fade-up">
+                <div class="card-header-mix fw-bold text-center text-dark">
+                    🤝 IA bajo Socialismo / Modelos Mixtos
+                </div>
+                <div class="card-body p-4">
+                    <h6 class="fw-bold text-white">¿Cómo funciona?</h6>
+                    <ul class="small text-white-50 mb-3">
+                        <li>El Estado define prioridades: IA para salud, seguridad, infraestructura</li>
+                        <li>Inversión pública masiva en sectores estratégicos</li>
+                        <li>Control o regulación fuerte sobre datos y plataformas</li>
+                    </ul>
+                    <h6 class="fw-bold text-success">✅ Ventajas</h6>
+                    <ul class="small text-white-50 mb-3">
+                        <li>Enfoque en objetivos sociales: reducir pobreza, mejorar servicios</li>
+                        <li>China compite globalmente en IA con inversión estatal</li>
+                        <li>Puede distribuir beneficios de forma más equitativa</li>
+                    </ul>
+                    <h6 class="fw-bold text-warning">⚠️ Desafíos</h6>
+                    <ul class="small text-white-50 mb-0">
+                        <li>Burocracia puede frenar la experimentación rápida</li>
+                        <li>Control estatal puede limitar la innovación abierta</li>
+                        <li>Riesgo de usar IA para vigilancia masiva</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- BOLIVIA: ESTADO DE LA TECNOLOGÍA -->
+    <div class="alert-bolivia p-4 mb-5 fade-up">
+        <h5 class="fw-bold mb-3"><i class="bi bi-flag-fill me-2 text-warning"></i>🇧🇴 Bolivia y la tecnología: ¿dónde estamos?</h5>
+        <div class="row g-3 mt-2">
+            <div class="col-md-6">
+                <h6 class="fw-bold text-success">✅ Lo que vamos bien:</h6>
+                <ul class="small text-white-50 mb-0">
+                    <li>Política de "agenda digital" para conectar escuelas y hospitales</li>
+                    <li>Programas de formación en tecnologías para jóvenes (ej. "Bolivia Digital")</li>
+                    <li>Acceso a internet creció de 25% (2010) a 55% (2023)</li>
+                    <li>Universidades públicas ofrecen carreras en sistemas e informática</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h6 class="fw-bold text-warning">⚠️ Lo que nos falta:</h6>
+                <ul class="small text-white-50 mb-0">
+                    <li>Inversión en I+D: 0.2% del PIB (promedio global 2.5%)</li>
+                    <li>Brecha urbano-rural: acceso rural menor al 30%</li>
+                    <li>Falta de alianzas empresa-universidad para aplicar investigación</li>
+                    <li>Necesidad de marcos legales para proteger datos y regular IA</li>
+                </ul>
+            </div>
+        </div>
+        <p class="mb-0 mt-3 small text-white-50">
+            <strong class="text-info">Reflexión:</strong> Bolivia no necesita elegir entre "capitalismo tecnológico" o "socialismo digital". Lo importante es diseñar políticas que fomenten innovación <em>y</em> aseguren que los beneficios lleguen a toda la población.
+        </p>
+    </div>
+    
+    <!-- MODALES CON CITAS APA COMPLETAS -->
+    <!-- Modal 1: Kummu et al. 2025 -->
+    <div class="modal fade" id="fuenteModal1" tabindex="-1" aria-labelledby="fuenteModal1Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header bg-primary">
+                    <h5 class="modal-title" id="fuenteModal1Label">📚 Fuente: Kummu et al. (2025)</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Título:</strong> Downscaled gridded global dataset for gross domestic product (GDP) per capita PPP over 1990–2022</p>
+                    <p><strong>Autor(es):</strong> Kummu, M., Taka, M., & Guillaume, J. H. A.</p>
+                    <p><strong>Año:</strong> 2025</p>
+                    <p><strong>Revista:</strong> Scientific Data (Nature Portfolio)</p>
+                    <p><strong>Hallazgo principal:</strong> Los datos gridded de PIB per cápita permiten modelar con mayor precisión el impacto de tecnologías como la IA en el crecimiento económico.</p>
+                    <p><strong>Enlace/DOI:</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11782586/" target="_blank" class="text-primary">https://pmc.ncbi.nlm.nih.gov/articles/PMC11782586/</a></p>
+                    <hr class="bg-secondary">
+                    <p class="small mb-0"><strong>Cita APA 7ª edición:</strong><br>
+                    Kummu, M., Taka, M., & Guillaume, J. H. A. (2025). Downscaled gridded global dataset for gross domestic product (GDP) per capita PPP over 1990–2022. <em>Scientific Data</em>. https://pmc.ncbi.nlm.nih.gov/articles/PMC11782586/</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal 2: OECD & UNESCO -->
+    <div class="modal fade" id="fuenteModal2" tabindex="-1" aria-labelledby="fuenteModal2Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header bg-success">
+                    <h5 class="modal-title" id="fuenteModal2Label">📚 Fuentes: OECD & UNESCO</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>OECD (2023).</strong> <em>Education at a Glance 2023: OECD Indicators</em>. OECD Publishing.</p>
+                    <p><strong>Hallazgo:</strong> Países que invierten más en educación STEM tienen mayores tasas de innovación.</p>
+                    <hr class="bg-secondary">
+                    <p><strong>UNESCO (2024).</strong> <em>Global Education Monitoring Report: Technology in education</em>.</p>
+                    <p><strong>Hallazgo:</strong> La tecnología educativa solo reduce brechas si va acompañada de políticas de acceso universal.</p>
+                    <hr class="bg-secondary">
+                    <p class="small mb-0"><strong>Enlaces oficiales:</strong><br>
+                    <a href="https://stats.oecd.org" target="_blank" class="text-success">https://stats.oecd.org</a><br>
+                    <a href="https://uis.unesco.org" target="_blank" class="text-success">https://uis.unesco.org</a></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal 3: Nature 2018 -->
+    <div class="modal fade" id="fuenteModal3" tabindex="-1" aria-labelledby="fuenteModal3Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title text-dark" id="fuenteModal3Label">📚 Fuente: Nature (2018)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Título:</strong> Gridded global datasets for Gross Domestic Product and Human Development Index over 1990–2015</p>
+                    <p><strong>Autor(es):</strong> Kummu, M., Taka, M., Guillaume, J. H. A., et al.</p>
+                    <p><strong>Año:</strong> 2018</p>
+                    <p><strong>Revista:</strong> Scientific Data (Nature Portfolio)</p>
+                    <p><strong>Hallazgo principal:</strong> Los datasets revelan brechas significativas en difusión tecnológica entre países desarrollados y en desarrollo.</p>
+                    <p><strong>Enlace/DOI:</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5800392/" target="_blank" class="text-warning">https://pmc.ncbi.nlm.nih.gov/articles/PMC5800392/</a></p>
+                    <hr class="bg-secondary">
+                    <p class="small mb-0"><strong>Cita APA 7ª edición:</strong><br>
+                    Kummu, M., Taka, M., Guillaume, J. H. A., et al. (2018). Gridded global datasets for Gross Domestic Product and Human Development Index over 1990–2015. <em>Scientific Data</em>, 5, 180004.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- BOTÓN DE NAVEGACIÓN -->
+    <div class="text-center mt-5 fade-up">
+        <a href="estadisticas.html" class="btn btn-primary-custom btn-lg px-5 py-3 rounded-pill">
+            Seguir a Estadísticas <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+        <p class="text-white-50 small mt-3 mb-0">Siguiente: Datos clave para gráficos y visualizaciones</p>
+    </div>
+    
+</main>
+
+<!-- FOOTER -->
+<footer class="pt-5 pb-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <h5 class="text-white fw-bold mb-3"><i class="bi bi-graph-up-arrow me-2"></i>Capitalismo vs Socialismo</h5>
+                <p class="mb-1"><strong>Autor:</strong> Christian Daniel Laime Torrez</p>
+                <p class="mb-1"><strong>Universidad:</strong> Universidad Tecnológica Boliviana (UTB)</p>
+                <p class="mb-0"><strong>Ubicación:</strong> La Paz, Bolivia | <strong>Año:</strong> 2026</p>
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-white fw-semibold mb-3">📚 Contenido</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-1"><a href="introduccion.html">📖 Introducción</a></li>
+                    <li class="mb-1"><a href="fundamentos.html">🏛️ Fundamentos</a></li>
+                    <li class="mb-1"><a href="analisis.html">📊 Análisis</a></li>
+                    <li class="mb-1"><a href="tecnologia-ia.html">🤖 Tecnología & IA</a></li>
+                    <li class="mb-1"><a href="estadisticas.html">📈 Estadísticas</a></li>
+                    <li class="mb-1"><a href="conclusiones.html">✅ Conclusiones</a></li>
+                    <li class="mb-1"><a href="calculadora-pib.html">🧮 Calculadora PIB</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6 class="text-white fw-semibold mb-3">🔗 Fuentes oficiales</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-1"><a href="https://data.worldbank.org" target="_blank">Banco Mundial</a></li>
+                    <li class="mb-1"><a href="https://www.imf.org" target="_blank">Fondo Monetario Internacional</a></li>
+                    <li class="mb-1"><a href="https://stats.oecd.org" target="_blank">OCDE</a></li>
+                    <li class="mb-1"><a href="https://www.wipo.int" target="_blank">OMPI (GII)</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="my-4" style="border-color: rgba(255,255,255,0.15);">
+        <div class="text-center pt-2 small">
+            <span>© 2026 - Ensayo Académico - Universidad Tecnológica Boliviana</span><br>
+        </div>
+    </div>
+</footer>
+
+<script src="bootstrap/app.js"></script>
+<script src="static/app.js"></script>
+<script>
+    // Animación de entrada
+    document.addEventListener('DOMContentLoaded', function() {
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        
+        fadeElements.forEach((el, index) => {
+            el.style.transitionDelay = `${index * 0.1}s`;
+            observer.observe(el);
+        });
+    });
+</script>
+</body>
+</html>
